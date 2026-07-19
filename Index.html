@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farisha Malek — Web Development Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* theme variabls */
+        :root {
+            --bg-primary: #FFF1B5;
+            --bg-secondary: #C1DBE8;
+            --text-primary: #43302E;
+            --text-muted: rgba(67, 48, 46, 0.75);
+            --border-color: rgba(67, 48, 46, 0.15);
+            --card-bg: rgba(193, 219, 232, 0.45);
+            --card-hover: rgba(193, 219, 232, 0.7);
+            --btn-bg: #43302E;
+            --btn-text: #FFF1B5;
+            --accent: #C1DBE8;
+            --selection-bg: #43302E;
+            --selection-text: #FFF1B5;
+            --header-bg: rgba(255, 241, 181, 0.85);
+        }
+
+        .dark {
+            --bg-primary: #43302E;
+            --bg-secondary: #322321;
+            --text-primary: #FFF1B5;
+            --text-muted: rgba(255, 241, 181, 0.75);
+            --border-color: rgba(255, 241, 181, 0.15);
+            --card-bg: rgba(193, 219, 232, 0.08);
+            --card-hover: rgba(193, 219, 232, 0.15);
+            --btn-bg: #FFF1B5;
+            --btn-text: #43302E;
+            --accent: #C1DBE8;
+            --selection-bg: #FFF1B5;
+            --selection-text: #43302E;
+            --header-bg: rgba(67, 48, 46, 0.85);
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s cubic-bezier(0.25, 1, 0.5, 1), color 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: var(--selection-bg);
+            color: var(--selection-text);
+        }
+
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-primary);
+        }
+
+        /* Color Utility Helper Mappings */
+        .color-text-primary { color: var(--text-primary); }
+        .color-text-muted { color: var(--text-muted); }
+        .color-bg-primary { background-color: var(--bg-primary); }
+        .color-bg-secondary { background-color: var(--bg-secondary); }
+        .color-border { border-color: var(--border-color); }
+        .color-card { background-color: var(--card-bg); }
+        .color-card:hover { background-color: var(--card-hover); }
+
+        /* Loader Animation */
+        .loader-word {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: wordReveal 0.4s ease forwards;
+        }
+
+        @keyframes wordReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Cursor Styles */
+        @media (pointer: fine) {
+            .custom-cursor {
+                width: 8px;
+                height: 8px;
+                background-color: var(--text-primary);
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                transition: width 0.2s, height 0.2s, background-color 0.3s;
+            }
+            .custom-cursor-follower {
+                width: 32px;
+                height: 32px;
+                border: 1px solid var(--text-primary);
+                border-radius: 50%;
+                position: fixed;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9998;
+                transition: transform 0.08s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+            }
+            .hover-interactive:hover ~ .custom-cursor {
+                width: 16px;
+                height: 16px;
+                background-color: var(--text-primary);
+                mix-blend-mode: difference;
+            }
+            .hover-interactive:hover ~ .custom-cursor-follower {
+                width: 48px;
+                height: 48px;
+                background-color: rgba(193, 219, 232, 0.3);
+                border-color: transparent;
+            }
+        }
+
+        /* Navigation Hover Line Link Animation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--text-primary);
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Scroll Reveal Transitions */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Frame Parallax Effect */
+        .parallax-target {
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Loader Screen -->
+    <div id="loader" class="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#FFF1B5] dark:bg-[#43302E] transition-opacity duration-700 ease-in-out">
+        <div class="text-center font-serif text-3xl md:text-5xl italic text-[#43302E] dark:text-[#FFF1B5]">
+            <span class="loader-word inline-block" style="animation-delay: 0.1s;">Coding</span>
+            <span class="loader-word inline-block font-sans font-light not-italic text-sm tracking-widest uppercase mx-2" style="animation-delay: 0.3s;">with</span>
+            <span class="loader-word inline-block font-semibold" style="animation-delay: 0.5s;">Sha</span>
+        </div>
+        <div class="w-24 h-[1px] bg-[#43302E] dark:bg-[#FFF1B5] mt-6 opacity-30 animate-pulse"></div>
+    </div>
+
+    <!-- Custom Cursor Containers -->
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+    <div class="custom-cursor-follower hidden md:block" id="cursor-follower"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="fixed top-0 left-0 w-full h-[3px] z-[999] pointer-events-none">
+        <div id="scroll-progress" class="h-full bg-current transition-all duration-75" style="width: 0%; color: var(--text-primary);"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 border-b border-transparent color-border" id="header" style="background-color: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 md:gap-8">
+            <a href="#home" class="font-serif text-2xl font-medium tracking-tight hover-interactive select-none flex-shrink-0">
+                Farisha<span class="font-sans font-light text-sm ml-1.5 uppercase tracking-widest opacity-80">Malek.</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-6 lg:space-x-12 text-xs tracking-widest uppercase font-semibold">
+                <a href="#home" class="nav-link active hover-interactive transition-colors">Home</a>
+                <a href="#about" class="nav-link hover-interactive transition-colors">About Me</a>
+                <a href="#services" class="nav-link hover-interactive transition-colors">Learning</a>
+                <a href="#projects" class="nav-link hover-interactive transition-colors">Projects</a>
+                <a href="#contact" class="nav-link hover-interactive transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-6 md:space-x-8 flex-shrink-0">
+                <button id="theme-toggle" class="p-2.5 rounded-full border hover-interactive transition-all duration-300 color-border color-card hover:rotate-12" aria-label="Toggle Dark Mode">
+                    <svg id="sun-icon" class="w-4 h-4 text-[#43302E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moon-icon" class="w-4 h-4 text-[#FFF1B5] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-xs font-semibold uppercase tracking-widest border transition-all duration-300 hover-interactive rounded-full color-border hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)]">
+                    Get in Touch
+                </a>
+
+                <button id="mobile-menu-btn" class="p-2.5 rounded-full md:hidden border hover-interactive color-border color-card" aria-label="Toggle Mobile Menu">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-nav" class="hidden md:hidden fixed top-[73px] left-0 w-full h-[calc(100vh-73px)] z-40 bg-opacity-95 backdrop-blur-xl transition-all duration-300 py-10 px-6 flex flex-col justify-between" style="background-color: var(--bg-primary);">
+            <nav class="flex flex-col space-y-6 text-2xl font-serif italic text-left">
+                <a href="#home" class="mobile-nav-link hover-interactive py-2 border-b color-border">Home</a>
+                <a href="#about" class="mobile-nav-link hover-interactive py-2 border-b color-border">About Me</a>
+                <a href="#services" class="mobile-nav-link hover-interactive py-2 border-b color-border">Learning</a>
+                <a href="#projects" class="mobile-nav-link hover-interactive py-2 border-b color-border">Projects</a>
+                <a href="#contact" class="mobile-nav-link hover-interactive py-2 border-b color-border">Contact</a>
+            </nav>
+            <div class="space-y-5">
+                <p class="text-xs uppercase tracking-widest color-text-muted">JB to Bangi — German-Malaysian Institute</p>
+                <div class="flex space-x-5">
+                    <a href="https://github.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="GitHub">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="TikTok">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.63 4.15 1.12 1.15 2.68 1.81 4.26 1.93v3.91a8.55 8.55 0 0 1-5.11-1.78v6.78c.02 4.12-2.91 8.01-7.01 8.87-4.26.96-8.73-1.63-9.71-5.83-.99-4.13 1.4-8.52 5.43-9.67.69-.2 1.4-.29 2.11-.29v3.9c-.31-.01-.63.02-.93.11-1.92.48-3.18 2.45-2.83 4.41.34 1.83 2.05 3.07 3.91 2.84 1.77-.18 3.01-1.68 2.89-3.46v-13h3.88z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <main class="pt-24">
+
+   
+
+<section id="home" class="min-h-[90vh] flex items-center px-6 md:px-12 py-12 max-w-7xl mx-auto">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 flex flex-col justify-center space-y-8 order-2 lg:order-1">
+                    <div class="inline-flex items-center space-x-2 text-xs uppercase tracking-widest font-semibold color-text-muted">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping"></span>
+                        <span>German-Malaysian Institute Student</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-normal leading-[1.05] tracking-tight">
+                        Building digital <br class="hidden md:inline">
+                        <span class="italic font-light">interfaces</span> with clean layouts & <span class="underline decoration-1 underline-offset-4">modern tech.</span>
+                    </h1>
+
+                    <p class="font-sans text-base md:text-lg font-light leading-relaxed max-w-xl color-text-muted">
+                        Hello! My name is Farisha Ab Malek. I am a 20 year old student from Johor Bahru, currently pursuing my studies at the German-Malaysian Institute in Bangi, learning how to create new projects.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#projects" class="inline-flex items-center space-x-3 px-8 py-4 bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-semibold tracking-widest uppercase rounded-full hover-interactive hover:opacity-90 transition-all duration-300">
+                            <span>Explore Assignments</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                        <a href="#about" class="inline-flex items-center space-x-2 px-8 py-4 text-xs font-semibold tracking-widest uppercase border color-border rounded-full hover-interactive hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all duration-300">
+                            <span>About Me</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-72 h-96 md:w-96 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-3xl parallax-target" id="hero-image-frame" style="background-color: var(--bg-secondary);">
+                        <div class="absolute inset-0 flex items-center justify-center p-6">
+                            <div class="relative w-full h-full border border-opacity-20 color-border rounded-xl overflow-hidden flex flex-col justify-between p-8">
+                                <div class="flex justify-between items-start">
+                                    <div class="font-serif italic text-lg leading-none">F.M / 2026</div>
+                                    <div class="w-3 h-3 rounded-full bg-[var(--text-primary)] opacity-40"></div>
+                                </div>
+                                
+                                <div class="relative w-full h-64 flex items-center justify-center">
+                                    <div class="w-48 h-48 md:w-56 md:h-56 rounded-full flex items-center justify-center relative overflow-hidden transition-all duration-700 hover:scale-105" style="background: radial-gradient(circle, var(--text-primary) 0%, transparent 80%); opacity: 0.15;"></div>
+                                    
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border border-dashed color-border p-1.5 flex items-center justify-center bg-[var(--bg-primary)]">
+                                            <img src="profile.jpg" alt="Farisha" class="w-full h-full rounded-full object-cover transition-transform duration-700 hover:scale-110 block">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-right">
+                                    <span class="text-xs uppercase tracking-widest font-semibold block">GMI Student</span>
+                                    <span class="text-[10px] font-mono opacity-60">JB — Bangi, MY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t color-border reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+                
+                <div class="lg:col-span-4 lg:sticky lg:top-28 h-fit space-y-4">
+                    <span class="text-xs uppercase tracking-widest font-semibold color-text-muted">01 / Profile</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light italic">My Journey</h2>
+                    <p class="text-sm font-light leading-relaxed max-w-md color-text-muted">
+                        A dedicated student who isn't afraid to make mistakes, constantly experimenting with code to turn challenging projects into beautiful, functional layouts.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 space-y-12">
+                    <h3 class="font-serif text-3xl md:text-4xl leading-snug font-light">
+                        I am a fast learning 20 year old student, currently pursuing my Diploma at the German-Malaysian Institute. I enjoy working on web development assignments, collaborating closely with classmates, and turning mistakes into learning milestones.
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 font-light text-base leading-relaxed color-text-muted">
+                        <p>
+                            Throughout my college projects, I have learned the value of clean, functional code and dynamic layouts. I believe that writing code is a trial-and-error process, and I enjoy debugging errors together with friends and teammates to solve challenging class assignments.
+                        </p>
+                        <p>
+                            Besides writing scripts, I enjoy spending time Desingning Posters, Film making and Creating Grapical designs. I am also fluent in English and Malay and currently learning a little German.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t color-border">
+                        <div class="space-y-1">
+                            <span class="block font-serif text-4xl font-normal">20</span>
+                            <span class="block text-xs uppercase tracking-widest color-text-muted">Years Old</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block font-serif text-4xl font-normal">1+ Yrs</span>
+                            <span class="block text-xs uppercase tracking-widest color-text-muted">Coding Practice</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block font-serif text-4xl font-normal">Diploma</span>
+                            <span class="block text-xs uppercase tracking-widest color-text-muted">Current Studies</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block font-serif text-4xl font-normal">3</span>
+                            <span class="block text-xs uppercase tracking-widest color-text-muted">Languages Spoken</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t color-border reveal">
+            <div class="space-y-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-xs uppercase tracking-widest font-semibold color-text-muted">02 / What I Practice</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-light italic">Skills & Knowledge</h2>
+                    </div>
+                    <p class="text-sm font-light color-text-muted max-w-xs">
+                        Expanding my developer toolkit with modern styles, structured layouts, and cooperative learning experiences.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div class="p-8 border rounded-2xl flex flex-col justify-between h-[320px] transition-all duration-300 hover:-translate-y-2 color-border color-card hover:shadow-lg hover-interactive group">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 rounded-xl color-bg-primary text-current border color-border group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path></svg>
+                            </div>
+                            <span class="font-serif text-lg italic opacity-40">01</span>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-2xl font-normal">Web Development</h3>
+                            <p class="text-xs font-light leading-relaxed color-text-muted">
+                                Practicing semantic HTML5 markup, responsive CSS structures, utility frameworks like Tailwind CSS, and clean frontend architectures for class exercises.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-8 border rounded-2xl flex flex-col justify-between h-[320px] transition-all duration-300 hover:-translate-y-2 color-border color-card hover:shadow-lg hover-interactive group">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 rounded-xl color-bg-primary text-current border color-border group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l9.37-9.37m0 0l-6.14-.173m6.14.173l-.173 6.14M8.21 8.211L3.56 12.86a2.1 2.1 0 000 2.97l4.42 4.42c.82.82 2.15.82 2.97 0l4.65-4.65M8.211 8.211L12.86 3.56a2.1 2.1 0 012.97 0l4.42 4.42c.82.82.82 2.15 0 2.97l-4.65-4.65M8.211 8.211L12.86 12.86"></path></svg>
+                            </div>
+                            <span class="font-serif text-lg italic opacity-40">02</span>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-2xl font-normal">Aesthetic UI Layouts</h3>
+                            <p class="text-xs font-light leading-relaxed color-text-muted">
+                                Focusing on elegant layouts, typographic contrast to make websites accessible, intuitive, and modern.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-8 border rounded-2xl flex flex-col justify-between h-[320px] transition-all duration-300 hover:-translate-y-2 color-border color-card hover:shadow-lg hover-interactive group">
+                        <div class="flex justify-between items-start">
+                            <div class="p-3 rounded-xl color-bg-primary text-current border color-border group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.115a4.125 4.125 0 01-7.533-2.493M5.121 14.125c-.83-.481-1.78-.75-2.8-.75a4.122 4.122 0 00-2.314.717m16.5 0a9.003 9.003 0 00-13.882 0M12 9.75a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                            </div>
+                            <span class="font-serif text-lg italic opacity-40">03</span>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-2xl font-normal">Team Collaboration</h3>
+                            <p class="text-xs font-light leading-relaxed color-text-muted">
+                                Communicating and working harmoniously in student teams. Coordinating via version control systems (like Git & GitHub) to deliver beautiful academic assignments.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+       <section id="projects" class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t color-border reveal">
+    <div class="space-y-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-2">
+                <span class="text-xs uppercase tracking-widest font-semibold color-text-muted">03 / Classwork</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-light italic">Academic Projects</h2>
+            </div>
+            <div class="flex space-x-2">
+                <span class="px-3 py-1.5 rounded-full border text-xs color-border color-card">Assignments</span>
+            </div>
+        </div>
+
+        <!-- Cleaned up the nested grid system to let the items span full width side-by-side -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+            
+            <!-- CARD 1: Editorial Personal Portfolio -->
+            <div class="group cursor-pointer space-y-4 hover-interactive w-full">
+                <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border color-border transition-all duration-500 group-hover:shadow-2xl">
+                    
+                    <!-- PROJECT IMAGE 1 -->
+                    <img src="pj1.jpg" alt="Editorial Personal Portfolio" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none z-0" />
+
+                    <!-- Text Overlay Container -->
+                    <div class="absolute inset-0 flex flex-col justify-between p-6 bg-gradient-to-t from-black/80 via-black/20 to-black/40 z-10 text-white">
+                        <div class="flex justify-between items-center w-full">
+                            <span class="text-xs font-semibold tracking-wider uppercase bg-[#43302E] text-[#FFF1B5] px-3 py-1.5 rounded-full border border-neutral-700">Responsive Web</span>
+                            <span class="text-xs font-mono opacity-90 text-white">Assignment #1</span>
+                        </div>
+                        <div class="text-xs opacity-90 font-mono tracking-wide text-white drop-shadow-md">HTML5 / CSS SYSTEM / RESPONSIVE DESIGN</div>
+                    </div>
+
+                    <!-- Hover Action Overlay -->
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center z-20">
+                        <div class="w-12 h-12 rounded-full bg-[#FFF1B5] text-[#43302E] opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-500 flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start pt-2">
+                    <div>
+                        <h3 class="font-serif text-2xl font-normal group-hover:underline decoration-1 underline-offset-4">Financial Literacy (NS2.0)</h3>
+                        <p class="text-sm font-light mt-1 color-text-muted">A web platform dedicated to the National Strategy for Financial Literacy 2026–2030 (NS2.0). Designed with a clean, high-contrast dark interface to break down complex 
+                            institutional framework pillars like risk protection awareness and smart debt management into accessible, interactive digital modules</p>
+                    </div>
+                    <span class="text-xs font-serif italic mt-1.5">2025</span>
+                </div>
+            </div>
+
+            <!-- CARD 2: Interactive Vocabulary Companion -->
+            <div class="group cursor-pointer space-y-4 hover-interactive w-full">
+                <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border color-border transition-all duration-500 group-hover:shadow-2xl">
+                    
+                    <!-- PROJECT IMAGE 2 -->
+                    <img src="pj2.jpg" alt="Interactive Vocabulary Companion" class="absolute inset-0 w-full h-full object-cover object-top pointer-events-none z-0" />
+
+                    <!-- Text Overlay Container -->
+                    <div class="absolute inset-0 flex flex-col justify-between p-6 bg-gradient-to-t from-black/80 via-black/20 to-black/40 z-10 text-white">
+                        <div class="flex justify-between items-center w-full">
+                            <span class="text-xs font-semibold tracking-wider uppercase bg-[#43302E] text-[#FFF1B5] px-3 py-1.5 rounded-full border border-neutral-700">Hub</span>
+                            <span class="text-xs font-mono opacity-90 text-white">Assignment #2</span>
+                        </div>
+                        <div class="text-xs opacity-90 font-mono tracking-wide text-white drop-shadow-md"> HTML / NOTEPAD+</div>
+                    </div>
+
+                    <!-- Hover Action Overlay -->
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center z-20">
+                        <div class="w-12 h-12 rounded-full bg-[#FFF1B5] text-[#43302E] opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-500 flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-start pt-2">
+                    <div>
+                        <h3 class="font-serif text-2xl font-normal group-hover:underline decoration-1 underline-offset-4">Informative Anti-Bullying Hub</h3>
+                        <p class="text-sm font-light mt-1 color-text-muted">An educational web experience built to spread actionable awareness regarding modern bullying. 
+                            The system categorizes distinct types of bullying behavior, highlights relevant statistics, and provides practical, interactive guidance on how students can safely avoid, identify, or overcome these issues</p>
+                    </div>
+                    <span class="text-xs font-serif italic mt-1.5">2025</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    </main>
+<!-- Contact Section -->
+<section id="contact" class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-t color-border reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6 flex flex-col justify-between py-2">
+            <div class="space-y-4">
+                <span class="text-xs uppercase tracking-widest font-semibold color-text-muted font-mono">04 / Contact</span>
+                <h2 class="font-serif text-5xl md:text-6xl font-normal tracking-tight leading-tight">
+                    Let’s start <br>something <br>
+                    <span class="italic font-light text-gradient">meaningful.</span>
+                </h2>
+                <p class="font-sans text-sm font-light leading-relaxed color-text-muted max-w-xs pt-2">
+                    Have a concept to discuss, a GMI assignment query, or just want to say hi? Drop a line right here.
+                </p>
+            </div>
+            
+            <!-- Metadata Context Info -->
+            <div class="pt-8 space-y-3 font-mono text-[11px] opacity-60 hidden lg:block">
+                <div>LOC // BANGI, MY</div>
+                <div>EMAIL // farisha.abmalek@student.gmi.edu.my</div>
+            </div>
+        </div>
+
+        <!-- Right Side: Ultra-Sleek Underline Form -->
+        <div class="lg:col-span-7 flex items-center">
+            <form action="#" method="POST" class="space-y-10 w-full">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Name Input Container -->
+                    <div class="relative group">
+                        <input type="text" id="name" name="name" required placeholder=" " 
+                            class="peer w-full bg-transparent border-b color-border py-3 text-sm focus:outline-none focus:border-[var(--text-primary)] transition-colors duration-300">
+                        <label for="name" 
+                            class="absolute left-0 top-3 text-xs font-mono uppercase tracking-wider opacity-50 pointer-events-none transition-all duration-300 
+                            peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:opacity-100 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]">
+                            Your Name *
+                        </label>
+                    </div>
+
+                    <!-- Email Input Container -->
+                    <div class="relative group">
+                        <input type="email" id="email" name="email" required placeholder=" " 
+                            class="peer w-full bg-transparent border-b color-border py-3 text-sm focus:outline-none focus:border-[var(--text-primary)] transition-colors duration-300">
+                        <label for="email" 
+                            class="absolute left-0 top-3 text-xs font-mono uppercase tracking-wider opacity-50 pointer-events-none transition-all duration-300 
+                            peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:opacity-100 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]">
+                            Email Address *
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Message Input Container -->
+                <div class="relative group">
+                    <textarea id="message" name="message" rows="4" required placeholder=" " 
+                        class="peer w-full bg-transparent border-b color-border py-3 text-sm focus:outline-none focus:border-[var(--text-primary)] transition-colors duration-300 resize-none"></textarea>
+                    <label for="message" 
+                        class="absolute left-0 top-3 text-xs font-mono uppercase tracking-wider opacity-50 pointer-events-none transition-all duration-300 
+                        peer-placeholder-shown:text-sm peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:opacity-100 peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]">
+                        Write your message *
+                    </label>
+                </div>
+
+                <!-- Submit Button with clean animation styling -->
+                <div class="pt-4 flex justify-end">
+                    <button type="submit" class="inline-flex items-center space-x-4 px-10 py-4 bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-semibold tracking-widest uppercase rounded-full hover-interactive hover:opacity-90 transform hover:-translate-y-0.5 transition-all duration-300 shadow-md">
+                        <span>Send Message</span>
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+    <!-- Footer Section -->
+    <footer class="py-12 px-6 md:px-12 max-w-7xl mx-auto border-t color-border text-xs">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            
+            <div class="text-center md:text-left space-y-2">
+                <p class="font-serif text-lg font-medium">Farisha Malek</p>
+                <p class="font-light color-text-muted"> Handcrafted for my web class exercise. Hi sir isuma :P</p>
+            </div>
+
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-4 rounded-full border hover-interactive transition-colors color-border color-card" aria-label="Scroll back to top">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+            </button>
+
+            <div class="flex space-x-6 items-center">
+                <a href="https://github.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="GitHub">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="Instagram">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="hover-interactive text-current transition-transform duration-300 hover:scale-110" aria-label="TikTok">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.63 4.15 1.12 1.15 2.68 1.81 4.26 1.93v3.91a8.55 8.55 0 0 1-5.11-1.78v6.78c.02 4.12-2.91 8.01-7.01 8.87-4.26.96-8.73-1.63-9.71-5.83-.99-4.13 1.4-8.52 5.43-9.67.69-.2 1.4-.29 2.11-.29v3.9c-.31-.01-.63.02-.93.11-1.92.48-3.18 2.45-2.83 4.41.34 1.83 2.05 3.07 3.91 2.84 1.77-.18 3.01-1.68 2.89-3.46v-13h3.88z"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 700);
+            }, 1200);
+        });
+
+        // Navigation Scroll Actions
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (totalScroll > 0) {
+                const scrolled = (window.pageYOffset / totalScroll) * 100;
+                document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+            }
+
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+                header.style.paddingTop = '16px';
+                header.style.paddingBottom = '16px';
+            } else {
+                header.classList.remove('shadow-sm');
+                header.style.paddingTop = '24px';
+                header.style.paddingBottom = '24px';
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        const isDark = localStorage.getItem('theme') === 'dark' || 
+                       (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        function updateTheme(dark) {
+            if (dark) {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        updateTheme(isDark);
+
+        themeToggle.addEventListener('click', () => {
+            const activeDark = document.documentElement.classList.contains('dark');
+            updateTheme(!activeDark);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        function animateCursorFollower() {
+            const ease = 0.15;
+            followerX += (mouseX - followerX) * ease;
+            followerY += (mouseY - followerY) * ease;
+
+            follower.style.left = followerX + 'px';
+            follower.style.top = followerY + 'px';
+
+            requestAnimationFrame(animateCursorFollower);
+        }
+        animateCursorFollower();
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Parallax Effect
+        const heroFrame = document.getElementById('hero-image-frame');
+        
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 1024) {
+                const xPos = (e.clientX / window.innerWidth - 0.5) * 20;
+                const yPos = (e.clientY / window.innerHeight - 0.5) * 20;
+                heroFrame.style.transform = `translate(${xPos}px, ${yPos}px) rotateY(${xPos * 0.5}deg) rotateX(${-yPos * 0.5}deg)`;
+            }
+        });
+
+        // Mobile Navigation
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Contact Form
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Sending...</span>`;
+            
+            setTimeout(() => {
+                formSuccess.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Send Message</span>`;
+                contactForm.reset();
+            }, 1000);
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+            formSuccess.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
